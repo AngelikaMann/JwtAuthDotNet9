@@ -29,12 +29,12 @@ namespace JwtAuthDotNet9.Controllers
 
 
         [HttpPost("login")]
-        public async Task<ActionResult<string>> Login(UserDto request)
+        public async Task<ActionResult<TokenResponseDto>> Login(UserDto request)
         {
-            var token= await authService.LoginAsync(request);
-            if (token is null)
+            var result= await authService.LoginAsync(request);
+            if (result is null)
                 return BadRequest("Invalid username or password.");
-            return Ok(token);
+            return Ok(result);
         }
 
 
@@ -43,6 +43,13 @@ namespace JwtAuthDotNet9.Controllers
         public IActionResult AuthenticatedOnlyEndpoint()
         {
             return Ok("You are authenticated!");
+        }
+
+        [Authorize(Roles="Admin")]
+        [HttpGet("admin-only")]
+        public IActionResult AdmindOnlyEndpoint()
+        {
+            return Ok("You are and admin!");
         }
     }
 }
